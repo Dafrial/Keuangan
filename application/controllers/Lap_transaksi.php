@@ -17,6 +17,8 @@ class Lap_transaksi extends CI_Controller {
 	
 	public function index()
 	{
+        // $data['total_trx_pengeluaran_rek'] = $this->m_lap_transaksi->get_count_pengeluaran_rek();   
+        // $data['total_trx_pengeluaran_cash'] = $this->m_lap_transaksi->get_count_pengeluaran_cash();   
         $data['outputs'] = $this->db->get('m_output')->result();
 		$this->template->load('template', 'laporan_transaksi/v_laporan_transaksi', $data);
 	}
@@ -234,19 +236,28 @@ class Lap_transaksi extends CI_Controller {
             $sheet->getStyle("A5:H" . ($row - 1))->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
             $sheet->getStyle('B5:B' . $row)->getAlignment()->setWrapText(true);  // Deskripsi
         }
-    
+        $this->db->where('jenis', 'Cash');
+        $this->db->from('trx_pengeluaran');
+        $lihat_isi_data = $this->db->count_all_results();
+        if ($lihat_isi_data > 0) {
+            $writer = new Xlsx($spreadsheet);
+            $filename = 'laporan_pengeluaran_' . date('Ymd') . '.xlsx';
+        
+            // Header untuk download
+            ob_end_clean();
+            header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+            header('Content-Disposition: attachment;filename="' . $filename . '"');
+            header('Cache-Control: max-age=0');
+        
+            $writer->save('php://output');
+            $this->session->set_flashdata('success', 'Data berhasil diunduh!');
+            exit();
+        } else {
+            $this->session->set_flashdata('alert', 'Data tidak ditemukan!');
+            redirect('lap_transaksi');
+        }
         // Menyimpan file Excel
-        $writer = new Xlsx($spreadsheet);
-        $filename = 'laporan_pengeluaran_' . date('Ymd') . '.xlsx';
-    
-        // Header untuk download
-        ob_end_clean();
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment;filename="' . $filename . '"');
-        header('Cache-Control: max-age=0');
-    
-        $writer->save('php://output');
-        exit();
+        
     }
 
     public function export_excel_pengeluaran_rekening() {
@@ -442,30 +453,28 @@ class Lap_transaksi extends CI_Controller {
             $sheet->getStyle("A5:H" . ($row - 1))->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
             $sheet->getStyle('B5:B' . $row)->getAlignment()->setWrapText(true);  // Deskripsi
         }
+        $this->db->where('jenis', 'Rekening');
+        $this->db->from('trx_pengeluaran');
+        $lihat_isi_data = $this->db->count_all_results();
+        if ($lihat_isi_data > 0) {
+            // Menyimpan file Excel
+            $writer = new Xlsx($spreadsheet);
+            $filename = 'laporan_pengeluaran_' . date('Ymd') . '.xlsx';
         
-        // Menyimpan file Excel
-        $writer = new Xlsx($spreadsheet);
-        $filename = 'laporan_pengeluaran_' . date('Ymd') . '.xlsx';
-    
-        // Header untuk download
-        ob_end_clean();
-        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment;filename="' . $filename . '"');
-        header('Cache-Control: max-age=0');
-    
-        $writer->save('php://output');
-        exit();
+            // Header untuk download
+            ob_end_clean();
+            header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+            header('Content-Disposition: attachment;filename="' . $filename . '"');
+            header('Cache-Control: max-age=0');
+        
+            $writer->save('php://output');
+            $this->session->set_flashdata('success', 'Data berhasil diunduh!');
+            exit();
+        } else {            
+            $this->session->set_flashdata('alert', 'Data tidak ditemukan!');
+            redirect('lap_transaksi');
+        }   
     }
-        
-    
-    
-    
-    
-    
-    
-    
-    
-
     private function getDateRange($filter) {
         $startDate = '';
         $endDate = date('Y-m-d'); // Hari ini

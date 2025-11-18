@@ -172,12 +172,12 @@
         </a>
       </li><!-- End Laporan Transaksi Page Nav -->
 
-      <li class="nav-item">
+      <!-- <li class="nav-item">
         <a class="nav-link collapsed" href="<?=site_url('Lap_pajak')?>">
           <i class="bi bi-wallet"></i>
           <span>Laporan Pajak</span>
         </a>
-      </li><!-- End Laporan Pajak Page Nav --> 
+      </li>End Laporan Pajak Page Nav  -->
 
       <?php if($this->session->userdata('level') == 1) { ?>
       <li class="nav-heading">Manajemen Pengguna</li>

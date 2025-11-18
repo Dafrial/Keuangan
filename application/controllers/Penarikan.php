@@ -38,6 +38,7 @@ class Penarikan extends CI_Controller {
         $jumlah2 = $this->input->post('f_jumlah');    
         $tanggal = date('Y-m-d');     
         $deskripsi = "Penarikan Dana";
+        $related_id = $this->db->select('id')->where('jenis', 'Rekening')->order_by('id', 'desc')->limit(1)->get('t_rek_pengeluaran')->row()->id;
     
         // Tentukan jenis dana asal dan tujuan berdasarkan pilihan transfer
         if ($jenis_transfer == 'cash_ke_rekening') {
@@ -64,7 +65,7 @@ class Penarikan extends CI_Controller {
         $saldo_tujuan_baru = $saldo_tujuan + $jumlah2;
     
         // Catat transaksi transfer dana (tanpa mengubah saldo di database)
-        $this->m_data_penarikan->insert_saldo_rek_pengeluaran($jenis_tujuan, $jumlah, $jumlah2, $tanggal, $deskripsi);
+        $this->m_data_penarikan->insert_saldo_rek_pengeluaran($jenis_tujuan, $jumlah, $jumlah2, $tanggal, $deskripsi, $related_id);
     
         // Berikan notifikasi keberhasilan beserta informasi saldo setelah transfer
         $this->session->set_flashdata('success', 
@@ -93,5 +94,4 @@ class Penarikan extends CI_Controller {
         $this->session->set_flashdata('success', 'Data pendapatan berhasi dihapus.');
         redirect('penarikan');
     }
-    
 }

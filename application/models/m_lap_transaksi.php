@@ -12,6 +12,14 @@ class m_lap_transaksi extends CI_Model {
         return $this->db->order_by('tanggal', 'DESC')->get('t_pendapatan')->result();
     }
 
+    public function get_count_pengeluaran_rek() {
+        return $this->db->count_all_results('t_rek_pengeluaran')->where('jenis', 'Rekening');
+    }
+
+    public function get_count_pengeluaran_cash() {
+        return $this->db->count_all_results('t_rek_pengeluaran')->where('jenis', 'Cash');
+    }
+
     public function get_output() {
         $this->db->select('m_output.*, m_program.id');
         $this->db->from('m_output');

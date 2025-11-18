@@ -58,15 +58,9 @@
     }
 </style>
 <section class="section">
+    
     <div class="row">
-        <div class="col-6">
-            <div class="card">
-                <div class="card-body">
-                    <h4 class="card-title">Cetak Laporan Transaksi</h4>
-                </div>
-            </div>
-        </div>
-        <div class="col-6">
+        <div class="col-12">
             <div class="card">
                 <div class="card-body">
                     <h4 class="card-title">Detail Transaksi</h4>
@@ -132,7 +126,7 @@
                 </div>
 
                 <!-- Tombol Submit -->
-                <button type="submit" class="btn btn-success mt-3">Export</button>
+                <button type="submit" class="btn btn-success mt-3" onclick="closePengeluaranModalCash()">Export</button>
             </form>
         </div>
     </div>
@@ -167,12 +161,16 @@
                 </div>
 
                 <!-- Tombol Submit -->
-                <button type="submit" class="btn btn-success mt-3">Export</button>
+                <button type="submit" class="btn btn-success mt-3" onclick="closePengeluaranModalRekening()">Export</button>
             </form>
         </div>
     </div>
 </div>
-
+<?php if ($this->session->flashdata('alert')): ?>
+    <script>
+        alert("<?php echo $this->session->flashdata('alert'); ?>");
+    </script>
+<?php endif; ?>
 <script>
     function openPengeluaranModalCash() {
         document.getElementById("pengeluaranModalCash").style.display = "flex";

@@ -130,7 +130,7 @@
                                                     onclick="openModalEdit('<?= $row->id ?>', '<?= $row->tanggal ?>', <?= $row->jumlah ?>)">
                                                     <i class="bi bi-pencil"></i> Ubah
                                                 </button>                                           
-                                                <form action="<?= base_url('penarikan/delete/' . $row->id); ?>" method="post" onsubmit="return confirm('Apakah yakin ingin menghapus?')">
+                                                <form action="<?= base_url('penarikan/delete/' . $row->id ); ?>" method="post" onsubmit="return confirm('Apakah yakin ingin menghapus?')">
                                                     <button type="submit" class="btn btn-danger btn-sm">
                                                         <i class="bi bi-trash"></i> Hapus
                                                     </button>

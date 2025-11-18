@@ -82,10 +82,11 @@ class Pendapatan extends CI_Controller {
         $tanggal = date('Y-m-d');
         $deskripsi = "Penarikan Dana";
         $jenis_tujuan = 'Rekening'; // Jenis tujuan, misalnya 'rekening'
+        $related_id = null;
     
     
         // Kurangi saldo di `t_pendapatan` berdasarkan sumber
-        $this->m_data_pendapatan->insert_saldo_rek_pengeluaran($jenis_tujuan, $jumlah, $jumlah2, $tanggal, $deskripsi);
+        $this->m_data_pendapatan->insert_saldo_rek_pengeluaran($jenis_tujuan, $jumlah, $jumlah2, $tanggal, $deskripsi, $related_id);
     
         
         $this->session->set_flashdata('success', 'Dana berhasil dipindahkan.');

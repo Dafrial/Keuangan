@@ -53,14 +53,15 @@ class m_data_pendapatan extends CI_Model {
         return $query->row() ? $query->row()->jumlah : null;
     }
     
-    public function insert_saldo_rek_pengeluaran($jenis, $jumlah, $jumlah2, $tanggal, $deskripsi) {
+    public function insert_saldo_rek_pengeluaran($jenis, $jumlah, $jumlah2, $tanggal, $deskripsi, $related_id) {
         // Masukkan saldo baru ke `t_rek_pengeluaran`
         $data = [
             'jenis' => $jenis,
             'jumlah' => $jumlah,
             'jumlah2' => $jumlah2,
             'tanggal' => $tanggal,
-            'deskripsi' => $deskripsi
+            'deskripsi' => $deskripsi,
+            'related_id' => $related_id
         ];
         $this->db->insert('t_rek_pengeluaran', $data);
     }

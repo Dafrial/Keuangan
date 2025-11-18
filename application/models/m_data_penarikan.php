@@ -28,13 +28,14 @@ class m_data_penarikan extends CI_Model {
     }
     
     
-    public function insert_saldo_rek_pengeluaran($jenis, $jumlah, $jumlah2, $tanggal, $deskripsi) {
+    public function insert_saldo_rek_pengeluaran($jenis, $jumlah, $jumlah2, $tanggal, $deskripsi, $related_id) {
         $data = array(
             'jenis' => $jenis,
             'jumlah' => $jumlah,
             'jumlah2' => $jumlah2,
             'tanggal' => $tanggal,
-            'deskripsi' => $deskripsi
+            'deskripsi' => $deskripsi,
+            'related_id' => $related_id
         );
         $this->db->insert('t_rek_pengeluaran', $data);
     }
@@ -84,6 +85,9 @@ class m_data_penarikan extends CI_Model {
 
     public function delete_rek_pengeluaran($id) {
         $this->db->where('id', $id);
+        $this->db->delete('t_rek_pengeluaran');
+
+        $this->db->where('related_id', $id);
         $this->db->delete('t_rek_pengeluaran');
     }
     
